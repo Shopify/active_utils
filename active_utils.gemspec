@@ -25,8 +25,8 @@ Gem::Specification.new do |s|
 
   s.metadata['allowed_push_host'] = 'https://rubygems.org'
 
-  s.files         = `git ls-files`.split("\n")
-  s.test_files    = `git ls-files -- {test,spec,features}/*`.split("\n")
-  s.executables   = `git ls-files -- bin/*`.split("\n").map{ |f| File.basename(f) }
+  s.files = Dir.chdir(__dir__) do
+    Dir.glob("lib/**/*").select { |f| File.file?(f) } + %w[CHANGELOG.md MIT-LICENSE README.md]
+  end
   s.require_paths = ["lib"]
 end
